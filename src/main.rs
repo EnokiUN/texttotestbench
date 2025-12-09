@@ -12,10 +12,15 @@ fn main() -> Result<(), anyhow::Error> {
     let varname = args.next().unwrap_or_else(|| "x".to_string());
 
     for c in text.chars() {
-        println!();
-        (0..8).for_each(|i| {
-            print!("#{} {}={};", bitwidth, varname, (c as u8) & (1 << i));
+        (0..8).rev().for_each(|i| {
+            print!(
+                "#{} {}={}; ",
+                bitwidth,
+                varname,
+                ((c as u8) & (1 << i)) >> i
+            );
         });
+        println!("// {}", c);
     }
 
     Ok(())
